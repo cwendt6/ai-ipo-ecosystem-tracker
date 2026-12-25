@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SpaceX / Anthropic / OpenAI — Ecosystem & IPO Exposure Tracker</title>
+<title>SpaceX / Anthropic / OpenAI — Ecosystem Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -161,7 +161,7 @@
   thead th {
     font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--ink-faint); text-align: left; padding: 13px 14px; background: var(--panel-2);
-    border-bottom: 1px solid var(--line); position: sticky; top: 57px; z-index: 5; white-space: nowrap;
+    border-bottom: 1px solid var(--line); white-space: nowrap;
   }
   tbody tr { border-bottom: 1px solid var(--line-soft); transition: background 0.1s; }
   tbody tr:hover { background: rgba(255,255,255,0.022); }
@@ -186,6 +186,8 @@
   .badge.sx { background: rgba(90,169,255,0.15); color: var(--spacex); }
   .badge.an { background: rgba(217,119,87,0.16); color: var(--anthropic); }
   .badge.oa { background: rgba(79,209,165,0.15); color: var(--openai); }
+  .badge.ind { background: rgba(155,177,196,0.14); color: var(--t3); }
+  .as-of { font-family: var(--mono); font-size: 10.5px; color: var(--ink-faint); margin-top: 6px; }
   .c-deal { font-size: 12.8px; color: var(--ink); }
   .c-angle { font-size: 12.5px; color: var(--ink-dim); width: 250px; }
   .tier-dot {
@@ -234,7 +236,6 @@
     h1 { font-size: 38px; }
     .ipo-strip { grid-template-columns: 1fr; }
     .wrap { padding: 0 16px; }
-    thead th { top: 0; }
     .controls { position: static; }
   }
 </style>
@@ -243,30 +244,30 @@
 <div class="wrap">
 
   <header class="masthead">
-    <div class="eyebrow">Private-Company Ecosystem Map · Public-Market Exposure</div>
-    <h1>The companies riding<br><em>SpaceX, Anthropic & OpenAI</em> to IPO</h1>
-    <p class="sub">Every public company with a meaningful supply, investment, or partnership tie to the three. Ranked most-to-least potential benefit. The three themselves are private — these are the tradeable proxies until they list.</p>
+    <div class="eyebrow">AI & Space Ecosystem Map · Public-Market Exposure</div>
+    <h1>The companies tied to<br><em>SpaceX, Anthropic & OpenAI</em></h1>
+    <p class="sub">Public companies with a supply, investment, or partnership tie to the three, ranked most-to-least potential benefit. SpaceX (SPCX) and Anthropic (ANT) now trade on Nasdaq. OpenAI is still private.</p>
     <div class="updated" id="updated"></div>
   </header>
 
   <div class="ipo-strip">
     <div class="ipo-card sx">
-      <div class="ipo-name">SpaceX <span class="tag-soon">S-1 Filed</span></div>
-      <div class="ipo-meta">incl. Starlink · xAI/Grok · X</div>
-      <div class="ipo-val">~$1.75T</div>
-      <div class="ipo-status">Ticker SPCX · Nasdaq · targeting June 12 · up to $75B raise (largest ever) · Goldman-led</div>
-    </div>
-    <div class="ipo-card oa">
-      <div class="ipo-name">OpenAI</div>
-      <div class="ipo-meta">last round $852B post-money</div>
-      <div class="ipo-val">up to $1T</div>
-      <div class="ipo-status">Targeting Q4 2026 · racing to list before Anthropic · $122B round closed Mar 2026</div>
+      <div class="ipo-name">SpaceX <span class="tag-live">Listed</span></div>
+      <div class="ipo-meta">Nasdaq: SPCX · incl. Starlink · xAI/Grok · X</div>
+      <div class="ipo-val">~$2.11T</div>
+      <div class="ipo-status">Closed at $155.15 on Dec 24, 2026 · IPO June 12 at $135 · raised $75B, about $86B with the overallotment</div>
     </div>
     <div class="ipo-card an">
-      <div class="ipo-name">Anthropic</div>
-      <div class="ipo-meta">Series H · ~$965B post-money</div>
-      <div class="ipo-val">~$1T</div>
-      <div class="ipo-status">Prep underway (Wilson Sonsini) · IPO possibly as soon as Oct 2026</div>
+      <div class="ipo-name">Anthropic <span class="tag-live">Listed</span></div>
+      <div class="ipo-meta">Nasdaq: ANT · joined the Nasdaq-100 on Dec 21</div>
+      <div class="ipo-val">~$2.15T</div>
+      <div class="ipo-status">Closed at $157.05 on Dec 24, 2026 · IPO Nov 19 at $83 · raised about $81B</div>
+    </div>
+    <div class="ipo-card oa">
+      <div class="ipo-name">OpenAI <span class="tag-soon">Private</span></div>
+      <div class="ipo-meta">last closed round $852B post-money (Mar 2026)</div>
+      <div class="ipo-val">$1.25T sought</div>
+      <div class="ipo-status">Draft S-1 filed confidentially · IPO now expected in 2027 · current round reported at $1.25T pre-money and not fully filled</div>
     </div>
   </div>
 
@@ -306,7 +307,7 @@
           <th>Layer</th>
           <th>Ties</th>
           <th>Key deal(s) &amp; scale</th>
-          <th>Why it benefits / IPO angle</th>
+          <th>Why it benefits</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -315,13 +316,14 @@
 
   <div class="risk-head">
     <div class="eyebrow">Inverse Watch</div>
-    <h2>The other side — names under pressure</h2>
+    <h2>The other side — software and data names</h2>
   </div>
-  <p class="risk-sub">Not beneficiaries. These are public companies whose core markets are being repriced by these labs' products (especially Anthropic's Claude Code / Cowork). Worth tracking for the disruption thesis rather than the buildout thesis.</p>
+  <p class="risk-sub">Not beneficiaries. These are companies whose markets investors worry AI tools could disrupt. The group has split: enterprise software is still down sharply, while some data providers have recovered.</p>
   <div class="risk-grid" id="riskGrid"></div>
 
   <footer>
-    <b>Not investment advice.</b> This is a factual ecosystem map compiled from public reporting, not a recommendation. Deal terms, stakes, and valuations move fast — re-verify before acting. Tier rankings reflect <i>directness + materiality + number of the three touched + IPO-catalyst proximity</i>, not expected return. Private entities (SoftBank, Samsung, SK Hynix) are noted where they're key holders even if not cleanly US-listed.<br>
+    <b>Not investment advice.</b> This is a factual ecosystem map compiled from public reporting, not a recommendation. Deal terms, stakes, and valuations move fast — re-verify before acting. Tier rankings are a judgment based on <i>directness, materiality, and how many of the three a company touches</i>, not expected return. SoftBank, Samsung and SK Hynix are included as key holders even though their main listings are outside the US.<br>
+    <b>Main sources for the December update:</b> <a href="https://stockanalysis.com/stocks/spcx/market-cap/" style="color:inherit">SPCX price</a> · <a href="https://stockanalysis.com/stocks/ant/market-cap/" style="color:inherit">ANT price</a> · <a href="https://en.wikipedia.org/wiki/Initial_public_offering_of_SpaceX" style="color:inherit">SpaceX IPO</a> · <a href="https://www.nasdaq.com/articles/anthropic-just-went-public-83-it-now-trades-122-heres-what-5000-investment-could-be-worth" style="color:inherit">Anthropic IPO</a> · <a href="https://wolf.financial/blog/stocks-that-own-anthropic" style="color:inherit">Anthropic holders</a> · <a href="https://equibles.com/research/anthropics-s-1-checked-against-amazon-google-microsoft-and-broadcom-filings" style="color:inherit">Anthropic commitments</a> · <a href="https://www.stocktitan.net/articles/openai-suppliers-nvidia-amd-broadcom-contracts-december-2026" style="color:inherit">OpenAI suppliers</a> · <a href="https://www.useluminix.com/reports/company-overviews/what-do-we-know-about-the-openai-ipo" style="color:inherit">OpenAI IPO status</a> · <a href="https://www.stocktitan.net/articles/bitcoin-miners-ai-data-centers-leased-vs-running-2026" style="color:inherit">Miner AI leases</a> · <a href="https://www.sec.gov/Archives/edgar/data/1415404/000110465926089370/sats-20260630x10q.htm" style="color:inherit">EchoStar 10-Q</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001674101/000162828026067707/q32026exhibit991vrt10282026.htm" style="color:inherit">Vertiv Q3</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/servicenow-shed-50-2026-wells-123549384.html" style="color:inherit">Software declines</a><br>
     <b>Cole Wendt · </b><span id="footdate"></span>
   </footer>
 
@@ -331,162 +333,171 @@
 const data = [
   // ---- TIER 1 ----
   {sect:"Tier 1 — Direct stakes & multi-lab anchor suppliers", note:"strongest, most direct upside"},
-  {rank:1, name:"Nvidia", ticker:"NVDA", priv:false, cat:"Chips / Silicon", co:["sx","an","oa"], tier:1,
-   deal:"GPUs to all three. Up to $100B equity + chips into OpenAI (incl. a stake); up to $10B into Anthropic + $30B Azure-linked compute; GB200/GB300 power Stargate & neoclouds. Equity warrants in IREN.",
-   angle:"The only name touching all three with equity upside on top of supply. Every gigawatt of buildout routes through it."},
-  {rank:2, name:"Amazon", ticker:"AMZN", priv:false, cat:"Investor / Holder", co:["an","oa"], tier:1,
-   deal:"Largest Anthropic backer (~$8B in, up to $25B total); led OpenAI's $122B round with a $50B commitment; Anthropic committed $100B+ to AWS over 10 yrs for up to 5 GW.",
-   angle:"Marks its Anthropic stake to income (+$16.8B gain in Q1 alone). Direct equity in two AI IPOs."},
-  {rank:3, name:"Microsoft", ticker:"MSFT", priv:false, cat:"Investor / Holder", co:["oa","an"], tier:1,
-   deal:"OpenAI's largest historical investor ($13B+), $250B Azure deal survived the April rewrite; up to $5B into Anthropic + Office integration; $9.7B IREN cloud customer.",
-   angle:"Single biggest equity beneficiary of an OpenAI listing."},
-  {rank:4, name:"Alphabet / Google", ticker:"GOOGL", priv:false, cat:"Investor / Holder", co:["an","oa","sx"], tier:1,
-   deal:"~14% Anthropic equity stake (contractually capped at 15%) + Cloud/TPU supply; early SpaceX investor; credit support behind Fluidstack/neocloud deals.",
-   angle:"Anthropic stake marks to income; quietly touches all three."},
-  {rank:5, name:"Broadcom", ticker:"AVGO", priv:false, cat:"Chips / Silicon", co:["oa","an","sx"], tier:1,
-   deal:"Co-developing 10 GW of custom AI chips (XPUs) for OpenAI, deploying from late 2026; Anthropic chip deal; comms components in Starlink.",
-   angle:"Custom-silicon + networking backbone for multiple AI buildouts at once."},
-  {rank:6, name:"TSMC", ticker:"TSM", priv:false, cat:"Chips / Silicon", co:["oa","an","sx"], tier:1,
-   deal:"Fabricates the chips for Nvidia, AMD AND Broadcom that flow to all three. Advanced 3/5/7nm nodes are ~74% of wafer revenue; AI accelerator revenue compounding ~55%.",
-   angle:"The pick under the picks. Every AI accelerator on Earth is fabbed here. Key risk: Taiwan geopolitics."},
-  {rank:7, name:"AMD", ticker:"AMD", priv:false, cat:"Chips / Silicon", co:["oa"], tier:1,
-   deal:"6 GW MI450 supply deal with OpenAI + a warrant letting OpenAI buy up to ~10% of AMD (160M shares). Stock jumped ~24% on announcement.",
-   angle:"OpenAI buildout + an equity alignment that ties AMD's upside to OpenAI's growth."},
-  {rank:8, name:"Oracle", ticker:"ORCL", priv:false, cat:"Cloud / Neocloud", co:["oa"], tier:1,
-   deal:"$300B+ compute deal with OpenAI (~$30B/yr over ~5 yrs); co-anchor of the $500B Stargate JV.",
-   angle:"The single largest OpenAI capacity contract; investing $45–50B/yr in AI data centers."},
-  {rank:9, name:"EchoStar", ticker:"SATS", priv:false, cat:"Investor / Holder", co:["sx"], tier:1,
-   deal:"Holds $8.5B+ in SpaceX stock from a $17B spectrum sale (at $212/share) + ~$2.6B more in AWS-3 licenses; created an 'EchoStar Capital' division just to manage the position.",
-   angle:"The cleanest public proxy for SPCX — direct SpaceX equity ahead of the June IPO."},
-  {rank:10, name:"CoreWeave", ticker:"CRWV", priv:false, cat:"Cloud / Neocloud", co:["oa","an"], tier:1,
-   deal:"$11.9B five-year contract with OpenAI; expanded Anthropic deals; sources capacity via Core Scientific & Applied Digital sites.",
+  {name:"Nvidia", ticker:"NVDA", priv:false, cat:"Chips / Silicon", co:["sx","an","oa"], checked:true, tier:1,
+   deal:"About $10B of Anthropic stock bought alongside its IPO; about $30B reported into OpenAI's March 2026 round, plus guarantees capped at $105B on leases for a ~4.25 GW Ohio campus. Reported (not signed) talks with SpaceX over roughly $250B of chips.",
+   angle:"Supplies all three and holds equity in two. The OpenAI guarantees are also a new liability if that buildout stalls."},
+  {name:"Amazon", ticker:"AMZN", priv:false, cat:"Investor / Holder", co:["an","oa"], checked:true, tier:1,
+   deal:"Owns about 14.7% of Anthropic (non-voting) plus convertible notes. Put $50B into OpenAI in 2026. Cloud commitments: at least $110B from Anthropic through April 2036 and $138B from OpenAI.",
+   angle:"Largest outside Anthropic holder, with signed cloud demand from both labs."},
+  {name:"Microsoft", ticker:"MSFT", priv:false, cat:"Investor / Holder", co:["oa","an"], checked:true, tier:1,
+   deal:"Owns about 24% of OpenAI, which committed an incremental $250B to Azure. OpenAI was $10.0B of revenue in the September 2026 quarter. Anthropic committed at least $44.9B through May 2033; bought about $1B of Anthropic stock at its IPO.",
+   angle:"The largest public-company holder of OpenAI ahead of a possible 2027 listing."},
+  {name:"Alphabet / Google", ticker:"GOOGL", priv:false, cat:"Investor / Holder", co:["an","oa","sx"], checked:true, tier:1,
+   deal:"Owns about 13.7% of Anthropic (non-voting), including about $10B bought alongside the IPO, and about 4.9% of SpaceX (worth ~$94B at June 30, 2026). Anthropic committed at least $114.5B to Google Cloud through July 2033.",
+   angle:"Large stakes in both newly listed companies, plus cloud and TPU revenue."},
+  {name:"Broadcom", ticker:"AVGO", priv:false, cat:"Chips / Silicon", co:["oa","an","sx"], checked:true, tier:1,
+   deal:"Anthropic signed five-year leases for TPU-based hardware worth $161.2B in rent. A 2025 term sheet covers 10 GW of OpenAI-designed accelerators through 2029; the first chip was unveiled in June 2026. Bought about $1B of Anthropic stock at its IPO.",
+   angle:"The largest single supplier commitment in Anthropic's S-1, plus OpenAI's custom chip."},
+  {name:"TSMC", ticker:"TSM", priv:false, cat:"Chips / Silicon", co:["oa","an","sx"], checked:true, tier:1,
+   deal:"Fabricates chips for Nvidia, AMD and Broadcom that flow to all three. Its TSMC Partners unit bought about $500M of Anthropic stock at the IPO.",
+   angle:"The pick under the picks. Most leading AI accelerators are fabbed here. Key risk: Taiwan geopolitics."},
+  {name:"AMD", ticker:"AMD", priv:false, cat:"Chips / Silicon", co:["oa","an"], checked:true, tier:1,
+   deal:"OpenAI: binding order for the first 1 GW of MI450 GPUs, up to 6 GW in total, with a warrant for up to 160M AMD shares (none vested by Sept 26, 2026). Anthropic: up to 2 GW of MI450 systems from 2027, more than $20B expected. Bought about $2.5B of Anthropic stock at its IPO.",
+   angle:"Now a second GPU source for both labs. Most of the volume is still ahead, not delivered."},
+  {name:"Oracle", ticker:"ORCL", priv:false, cat:"Cloud / Neocloud", co:["oa"], checked:true, tier:1,
+   deal:"OpenAI contract for up to 4.5 GW of data center capacity, more than $300B over five years; co-anchor of the Stargate project.",
+   angle:"OpenAI's largest single capacity contract, which also makes Oracle heavily exposed to one customer."},
+  {name:"EchoStar", ticker:"ECHO (was SATS)", priv:false, cat:"Investor / Holder", co:["sx"], checked:true, tier:1,
+   deal:"Selling spectrum to SpaceX for about $20B, of which up to $11B is stock: about 261.8M SPCX shares at a fixed $42.40. That is roughly $40.6B at the Dec 24 close. The final closing is targeted for Nov 30, 2027.",
+   angle:"A spectrum sale paid largely in SPCX stock. Now that SPCX trades directly, the question is the discount and the closing risk, not access."},
+  {name:"CoreWeave", ticker:"CRWV", priv:false, cat:"Cloud / Neocloud", co:["oa","an"], checked:true, tier:1,
+   deal:"OpenAI contracts worth up to about $22.4B; multi-year Anthropic deal signed April 10, 2026 (terms not disclosed). Total backlog was $132.5B at Sept 30, 2026.",
    angle:"The pure-play GPU cloud monetizing scarce Nvidia capacity directly for the labs."},
 
   // ---- TIER 2 ----
   {sect:"Tier 2 — Strong single-lab anchors & scarce inputs", note:"high benefit, concentrated"},
-  {rank:11, name:"SoftBank", ticker:"SFTBY (OTC)", priv:true, cat:"Investor / Holder", co:["oa"], tier:2,
-   deal:"$30B into OpenAI; financier of the $500B Stargate JV (with a $19B tranche tied to construction milestones).",
-   angle:"Largest infrastructure backer — equity + Stargate buildout upside."},
-  {rank:12, name:"IREN", ticker:"IREN", priv:false, cat:"Cloud / Neocloud", co:["an","oa"], tier:2,
-   deal:"$9.7B five-year Microsoft AI-cloud deal (Nvidia GB300); $3.4B Nvidia managed-cloud contract + $2.1B Nvidia equity right; $5.8B Dell GPU purchase. Anthropic's mega-raise fuels demand for its kind of power.",
-   angle:"Miner-to-AI bridge controlling BOTH power and cloud; the most Nvidia-validated of the converts."},
-  {rank:13, name:"Hut 8", ticker:"HUT", priv:false, cat:"Cloud / Neocloud", co:["an"], tier:2,
-   deal:"$7B, 15-year lease at its River Bend campus with Anthropic & Fluidstack as counterparties; 8.5 GW development pipeline.",
-   angle:"A direct Anthropic counterparty on a mega-campus lease — rare named-lab tie among miners."},
-  {rank:14, name:"Micron", ticker:"MU", priv:false, cat:"Chips / Silicon", co:["an","oa"], tier:2,
-   deal:"Strategic partner in Anthropic's $65B Series H; HBM memory feeds every AI accelerator (incl. all Nvidia/AMD parts).",
-   angle:"Memory is the scarce input across the entire stack — a Series H insider on top."},
-  {rank:15, name:"SK Hynix", ticker:"000660.KS", priv:true, cat:"Chips / Silicon", co:["an"], tier:2,
+  {name:"SoftBank", ticker:"SFTBY (OTC)", priv:true, cat:"Investor / Holder", co:["oa"], checked:true, tier:2,
+   deal:"Has invested $64.6B in OpenAI for about a 13% stake, with the last $10B tranche closed on Oct 1, 2026; financier of the Stargate project.",
+   angle:"The most concentrated listed OpenAI exposure, still waiting on an IPO."},
+  {name:"IREN", ticker:"IREN", priv:false, cat:"Cloud / Neocloud", co:[], checked:true, tier:2,
+   deal:"$20.3B revenue backlog at Sept 30, 2026. Customers include Microsoft, Nvidia and an unnamed frontier AI lab whose contract was expanded. Over 5 GW of secured power.",
+   angle:"Owns both the power and the cloud. The link to these three companies is not confirmed by name."},
+  {name:"Hut 8", ticker:"HUT", priv:false, cat:"Cloud / Neocloud", co:["an"], checked:true, tier:2,
+   deal:"About $35.4B of AI leases over 15 to 18 years. Fluidstack is the tenant at River Bend, which was announced with Anthropic; a $7.2B, 18-year lease with an unnamed frontier AI developer followed on Dec 1, 2026. First data hall targeted for Q2 2027.",
+   angle:"A large lease book, but nothing was delivered as of the latest report."},
+  {name:"TeraWulf", ticker:"WULF", priv:false, cat:"Cloud / Neocloud", co:["an"], checked:true, tier:2,
+   deal:"Anthropic is the direct tenant on a 20-year Kentucky lease worth about $19B (July 2026), and Fluidstack leases Lake Mariner for Anthropic's work. 270 of 839 MW delivered by Dec 16, 2026.",
+   angle:"The clearest named-lab lease among the former bitcoin miners."},
+  {name:"Cerebras", ticker:"CBRS", priv:false, cat:"Chips / Silicon", co:["oa"], checked:true, tier:2,
+   deal:"OpenAI committed to 750 MW of inference capacity with an option on 1.25 GW more, and holds a Cerebras warrant. Cerebras was behind on delivery at Sept 30, 2026.",
+   angle:"The most direct listed bet on OpenAI's inference demand, with heavy reliance on that one customer."},
+  {name:"Micron", ticker:"MU", priv:false, cat:"Chips / Silicon", co:["an","oa"], checked:true, tier:2,
+   deal:"Strategic partner in Anthropic's $65B Series H, then bought about $1B more at the IPO; HBM memory feeds AI accelerators.",
+   angle:"Memory is a scarce input across the stack, and Micron holds Anthropic stock."},
+  {name:"SK Hynix", ticker:"SKHY · 000660.KS", priv:false, cat:"Chips / Silicon", co:["an"], tier:2,
    deal:"Joined Anthropic's Series H as a strategic infrastructure partner; the leading HBM supplier.",
    angle:"Dominant HBM maker — Anthropic stake + industry-wide AI memory demand."},
-  {rank:16, name:"Samsung", ticker:"SSNLF (OTC)", priv:true, cat:"Chips / Silicon", co:["an"], tier:2,
+  {name:"Samsung", ticker:"SSNLF (OTC)", priv:true, cat:"Chips / Silicon", co:["an"], tier:2,
    deal:"Joined Anthropic's Series H; HBM memory + foundry capacity.",
    angle:"Memory + manufacturing exposure to Anthropic and the broader buildout."},
-  {rank:17, name:"Vertiv", ticker:"VRT", priv:false, cat:"Power / Cooling", co:["sx","an","oa"], tier:2,
-   deal:"Power & liquid-cooling for AI racks; co-engineers Nvidia reference designs (incl. Rubin). Orders +252%, ~$13.5B 2026 revenue guide.",
+  {name:"Vertiv", ticker:"VRT", priv:false, cat:"Power / Cooling", co:["sx","an","oa"], checked:true, tier:2,
+   deal:"Power and liquid cooling for AI racks. Organic orders more than doubled in Q3 2026, and 2026 sales guidance was raised to $14.45B to $14.85B.",
    angle:"Wins on every gigawatt regardless of which lab or chip wins the race."},
-  {rank:18, name:"STMicroelectronics", ticker:"STM", priv:false, cat:"Chips / Silicon", co:["sx"], tier:2,
+  {name:"STMicroelectronics", ticker:"STM", priv:false, cat:"Chips / Silicon", co:["sx"], tier:2,
    deal:"BiCMOS chips for Starlink's phased-array antennas; 5B+ chips shipped, enabling 20,000+ terminals/day.",
    angle:"Anchor Starlink terminal supplier — scales directly with SPCX's subscriber growth."},
-  {rank:19, name:"Marvell", ticker:"MRVL", priv:false, cat:"Chips / Silicon", co:["oa","an"], tier:2,
+  {name:"Marvell", ticker:"MRVL", priv:false, cat:"Chips / Silicon", co:["oa","an"], tier:2,
    deal:"Custom ASIC + networking silicon for hyperscaler/lab AI clusters; partners with the custom-chip programs.",
    angle:"The high-speed interconnect layer that ties AI clusters together."},
 
   // ---- TIER 3 ----
   {sect:"Tier 3 — Moderate / more diffuse exposure", note:"real but indirect, earlier, or one-bottleneck"},
-  {rank:20, name:"TeraWulf", ticker:"WULF", priv:false, cat:"Cloud / Neocloud", co:["an","oa"], tier:3,
-   deal:"~$12.8B in AI contracts locked; Lake Mariner campus; Google credit support behind Fluidstack economics.",
-   angle:"Energy-advantaged campuses — leveraged AI-hosting exposure, tied in via Fluidstack/Google."},
-  {rank:21, name:"Core Scientific", ticker:"CORZ", priv:false, cat:"Cloud / Neocloud", co:["oa"], tier:3,
-   deal:"~$10–12B contracted via CoreWeave across 590 MW / 6 sites, incl. a $1.2B Denton, TX expansion.",
-   angle:"HPC projected ~70% of 2026 revenue; reaches OpenAI through CoreWeave."},
-  {rank:22, name:"Applied Digital", ticker:"APLD", priv:false, cat:"Cloud / Neocloud", co:["oa"], tier:3,
-   deal:"15-year CoreWeave leases, 400 MW at its North Dakota campus, ~$11B contracted; HPC margins >25%.",
-   angle:"Power-site conversion with hyperscaler-style demand, via CoreWeave."},
-  {rank:23, name:"Cipher Mining", ticker:"CIFR", priv:false, cat:"Cloud / Neocloud", co:["an","oa"], tier:3,
-   deal:"Texas power footprint + hyperscale leasing pipeline (Barber Lake, Fluidstack); fresh institutional backing.",
-   angle:"Earlier-stage power-to-HPC convert; thesis depends on converting power rights to delivered capacity."},
-  {rank:24, name:"Nebius", ticker:"NBIS", priv:false, cat:"Cloud / Neocloud", co:["oa","an"], tier:3,
-   deal:"Proprietary GPU cloud with own servers/networking and long-term contracts.",
-   angle:"Sits closer to the cloud layer — a fuller-stack neocloud than the power-only converts."},
-  {rank:25, name:"GE Vernova", ticker:"GEV", priv:false, cat:"Power / Cooling", co:["sx","an","oa"], tier:3,
+  {name:"Core Scientific", ticker:"CORZ", priv:false, cat:"Cloud / Neocloud", co:["oa"], checked:true, tier:3,
+   deal:"More than $24B of potential contracted revenue across 1,120 MW, with 485 MW delivered at Sept 30, 2026. Tenants are CoreWeave, AMD and an AMD-backed neocloud.",
+   angle:"Reaches OpenAI indirectly, through CoreWeave."},
+  {name:"Applied Digital", ticker:"APLD", priv:false, cat:"Cloud / Neocloud", co:["oa"], checked:true, tier:3,
+   deal:"About $41.1B contracted across 1,560 MW, with 300 MW delivered by Dec 16, 2026. Tenants include CoreWeave, a Meta subsidiary and unnamed hyperscalers.",
+   angle:"Reaches OpenAI indirectly, through CoreWeave, and is now more diversified."},
+  {name:"Cipher Digital", ticker:"CIFR", priv:false, cat:"Cloud / Neocloud", co:[], checked:true, tier:3,
+   deal:"$16.6B of contracted revenue across three campuses and 700 MW. The Barber Lake tenant is described only as a leading AI lab, on a 20-year, $9.1B lease.",
+   angle:"Capacity is starting to be delivered. The lab behind Barber Lake is not named."},
+  {name:"GE Vernova", ticker:"GEV", priv:false, cat:"Power / Cooling", co:["sx","an","oa"], tier:3,
    deal:"$2B+ data-center electrification orders in 2025 (3x prior yr); gas turbines + grid hardware for behind-the-meter power.",
    angle:"Generation-side enabler when grid interconnection is too slow."},
-  {rank:26, name:"Constellation Energy", ticker:"CEG", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:3,
+  {name:"Constellation Energy", ticker:"CEG", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:3,
    deal:"Largest US nuclear fleet; signing long-term PPAs with hyperscalers.",
    angle:"Clean baseload power for always-on AI inference."},
-  {rank:27, name:"Vistra", ticker:"VST", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:3,
+  {name:"Vistra", ticker:"VST", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:3,
    deal:"Nuclear + dispatchable power; long-term PPAs with AI data centers.",
    angle:"Reliable 24/7 electricity — the real bottleneck for AI."},
-  {rank:28, name:"Eaton", ticker:"ETN", priv:false, cat:"Power / Cooling", co:["sx","an","oa"], tier:3,
+  {name:"Eaton", ticker:"ETN", priv:false, cat:"Power / Cooling", co:["sx","an","oa"], tier:3,
    deal:"Electrical systems, switchgear, and electrical backlog driven by AI demand.",
    angle:"The electrification layer between the grid and the rack."},
-  {rank:29, name:"ASML", ticker:"ASML", priv:false, cat:"Chips / Silicon", co:["sx","an","oa"], tier:3,
+  {name:"ASML", ticker:"ASML", priv:false, cat:"Chips / Silicon", co:["sx","an","oa"], tier:3,
    deal:"EUV lithography machines essential to producing advanced AI chips at TSMC/Samsung.",
    angle:"Monopoly on the tools that make the chips that make AI possible."},
-  {rank:30, name:"Dell", ticker:"DELL", priv:false, cat:"Infra / Other", co:["oa","an"], tier:3,
-   deal:"~$43B AI-server backlog; $5.8B IREN GPU systems; packages compute into deployable 'AI factories.'",
+  {name:"Dell", ticker:"DELL", priv:false, cat:"Infra / Other", co:["oa","an","sx"], checked:true, tier:3,
+   deal:"AI server backlog of $132.3B, with fiscal 2027 revenue guidance raised to $202B; supplied AI servers to xAI, now part of SpaceX.",
    angle:"Server integrator for the labs and the neoclouds serving them."},
-  {rank:31, name:"Filtronic", ticker:"FTC.L", priv:false, cat:"Chips / Silicon", co:["sx"], tier:3,
-   deal:"RF amplifiers & transceiver modules for Starlink's satellite links.",
-   angle:"Small-cap leveraged to SPCX-driven Starlink demand."},
-  {rank:32, name:"Equinix", ticker:"EQIX", priv:false, cat:"Infra / Other", co:["sx","an","oa"], tier:3,
+  {name:"Filtronic", ticker:"FTC.L", priv:false, cat:"Chips / Silicon", co:["sx"], checked:true, tier:3,
+   deal:"Amplifiers for Starlink satellites, including a $68.1M order announced Oct 1, 2026.",
+   angle:"Small-cap with direct Starlink orders and heavy customer concentration."},
+  {name:"Equinix", ticker:"EQIX", priv:false, cat:"Infra / Other", co:["sx","an","oa"], tier:3,
    deal:"Colocation/data-center facilities housing AI compute.",
    angle:"REIT exposure to the physical real estate of the buildout."},
-  {rank:33, name:"Digital Realty", ticker:"DLR", priv:false, cat:"Infra / Other", co:["an","oa"], tier:3,
+  {name:"Digital Realty", ticker:"DLR", priv:false, cat:"Infra / Other", co:["an","oa"], tier:3,
    deal:"Data-center facilities leased to AI/cloud operators.",
    angle:"REIT exposure to AI capacity expansion."},
 
   // ---- TIER 4 ----
   {sect:"Tier 4 — Indirect, speculative, or thematic", note:"broad proxies & long-dated bets"},
-  {rank:34, name:"Arm Holdings", ticker:"ARM", priv:false, cat:"Chips / Silicon", co:["an","oa"], tier:4,
+  {name:"Arm Holdings", ticker:"ARM", priv:false, cat:"Chips / Silicon", co:["an","oa"], tier:4,
    deal:"CPU IP embedded in AI server designs (e.g. Nvidia's Vera CPUs).",
    angle:"Architecture royalties across the compute stack."},
-  {rank:35, name:"Super Micro", ticker:"SMCI", priv:false, cat:"Infra / Other", co:["oa","an"], tier:4,
+  {name:"Super Micro", ticker:"SMCI", priv:false, cat:"Infra / Other", co:["oa","an"], tier:4,
    deal:"Liquid-cooled rack/server builder for Nvidia & AMD platforms.",
    angle:"Fast deployment, but thin (~10%) margins weaken the quality of the growth."},
-  {rank:36, name:"Intel", ticker:"INTC", priv:false, cat:"Chips / Silicon", co:["oa"], tier:4,
-   deal:"Server CPUs; US foundry option; Nvidia co-development on some parts.",
-   angle:"Turnaround bet on AI-infra relevance."},
-  {rank:37, name:"NuScale Power", ticker:"SMR", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
+  {name:"Nebius", ticker:"NBIS", priv:false, cat:"Cloud / Neocloud", co:[], checked:true, tier:4,
+   deal:"$38.7B of contracted revenue at Sept 30, 2026, led by Meta (up to about $27B) and Microsoft. No Anthropic or OpenAI contract was found in the coverage of its filings.",
+   angle:"AI cloud demand in general, not a direct tie to these three."},
+  {name:"Intel", ticker:"INTC", priv:false, cat:"Chips / Silicon", co:["sx","oa"], checked:true, tier:4,
+   deal:"Joined the Terafab chip project with SpaceX and Tesla in April 2026, though terms were not final in SpaceX's S-1; also supplies server CPUs.",
+   angle:"A turnaround bet that now includes a possible SpaceX foundry role."},
+  {name:"NuScale Power", ticker:"SMR", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
    deal:"Only NRC-approved small modular reactor design; targeting data-center power.",
    angle:"Long-dated, momentum-driven clean-power-for-AI bet (revenue still tiny)."},
-  {rank:38, name:"Bloom Energy", ticker:"BE", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
+  {name:"Bloom Energy", ticker:"BE", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
    deal:"Fuel cells for distributed / behind-the-meter generation.",
    angle:"Power-gap play for sites that can't wait on the grid."},
-  {rank:39, name:"Modine", ticker:"MOD", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
+  {name:"Modine", ticker:"MOD", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
    deal:"Focused data-center thermal management.",
    angle:"More-focused cooling alternative to Vertiv."},
-  {rank:40, name:"NextEra Energy", ticker:"NEE", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
+  {name:"NextEra Energy", ticker:"NEE", priv:false, cat:"Power / Cooling", co:["an","oa"], tier:4,
    deal:"Renewables + grid-linked power for data centers.",
    angle:"Utility-scale renewables exposure to AI demand."},
-  {rank:41, name:"Amkor Technology", ticker:"AMKR", priv:false, cat:"Chips / Silicon", co:["oa","an"], tier:4,
+  {name:"Amkor Technology", ticker:"AMKR", priv:false, cat:"Chips / Silicon", co:["oa","an"], tier:4,
    deal:"Advanced chip packaging & test for AI accelerators.",
    angle:"Back-end of the chip supply chain (with ASE Technology, ASX)."},
-  {rank:42, name:"Wistron NeWeb", ticker:"6285.TW", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
+  {name:"Wistron NeWeb", ticker:"6285.TW", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
    deal:"Core supplier of Starlink ground terminals — antenna/array solutions.",
    angle:"Taiwan Starlink supply-chain play."},
-  {rank:43, name:"Compeq / Univ. Microwave / Tong Hsing", ticker:"2313 / 3491 / 6271 .TW", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
+  {name:"Compeq / Univ. Microwave / Tong Hsing", ticker:"2313 / 3491 / 6271 .TW", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
    deal:"LEO satellite PCBs, RF modules & ceramic substrates for satellite bodies and ground stations.",
    angle:"Taiwan small-cap SPCX/Starlink basket."},
-  {rank:44, name:"Lockheed Martin", ticker:"LMT", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
+  {name:"Lockheed Martin", ticker:"LMT", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
    deal:"Aerospace/defense prime; broad space-economy peer (not a direct SpaceX supplier).",
    angle:"Diversified 'space proxy' — moves on space sentiment, not SPCX directly."},
-  {rank:45, name:"Northrop Grumman", ticker:"NOC", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
+  {name:"Northrop Grumman", ticker:"NOC", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
    deal:"Space/defense prime; broad space-economy peer.",
    angle:"Diversified space proxy."},
-  {rank:46, name:"Iridium", ticker:"IRDM", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
+  {name:"Iridium", ticker:"IRDM", priv:false, cat:"Infra / Other", co:["sx"], tier:4,
    deal:"Satellite-comms operator — adjacent to / competitive with Starlink.",
    angle:"Adjacent satellite play; a relative-value read against Starlink."},
 ];
 
 const riskData = [
-  {n:"Salesforce", t:"CRM", x:"Down ~⅓ YTD as Claude Cowork/Code repriced enterprise SaaS."},
-  {n:"ServiceNow", t:"NOW", x:"Down ~⅓ YTD on the same enterprise-automation disruption."},
-  {n:"Thomson Reuters", t:"TRI", x:"Pressured over AI disruption to legal/professional data workflows."},
-  {n:"RELX", t:"RELX", x:"Investor concern on AI eroding legal & data moats."},
-  {n:"FactSet", t:"FDS", x:"Financial-data workflows seen as exposed to AI substitution."},
+  {n:"ServiceNow", t:"NOW", x:"Down 48.5% in 2026 as of Dec 23, the weakest of the large software names tracked here."},
+  {n:"Salesforce", t:"CRM", x:"Down 41% in 2026 as of Dec 23."},
+  {n:"Workday", t:"WDAY", x:"Down 23% in 2026 as of Dec 23."},
+  {n:"Atlassian", t:"TEAM", x:"Down 21% in 2026 as of Dec 23."},
+  {n:"Thomson Reuters", t:"TRI", x:"Traded around $100 to $104 in early December, against a 52-week range of $76 to $136."},
+  {n:"RELX", t:"RELX", x:"Recovered: closed at $41.98 on Dec 4, close to its 52-week high of $43.36."},
+  {n:"FactSet", t:"FDS", x:"Recovered: closed at $323.39 on Oct 26 after a 52-week low of $185."},
 ];
+
+// Ranks follow the order of the list above.
+let nextRank = 1;
+data.forEach(r => { if (!r.sect) r.rank = nextRank++; });
 
 const coLabels = {sx:"SpaceX", an:"Anthropic", oa:"OpenAI"};
 let activeCo = "all", activeCat = "all";
@@ -509,7 +520,8 @@ function render() {
     const catMatch = activeCat === "all" || row.cat === activeCat;
     if (!coMatch || !catMatch) return;
     shown++;
-    const badges = row.co.map(c => `<span class="badge ${c}">${coLabels[c]}</span>`).join("");
+    const badges = row.co.map(c => `<span class="badge ${c}">${coLabels[c]}</span>`).join("") || '<span class="badge ind">Indirect</span>';
+    const asOf = row.checked ? "Dec 2026" : "May 2026";
     const tr = document.createElement("tr");
     tr.dataset.tier = row.tier;
     tr.innerHTML = `
@@ -518,7 +530,7 @@ function render() {
         <div class="co-ticker ${row.priv?'priv':''}">${row.ticker}</div></td>
       <td class="c-cat">${row.cat}</td>
       <td class="c-links">${badges}</td>
-      <td class="c-deal">${row.deal}</td>
+      <td class="c-deal">${row.deal}<div class="as-of">As of ${asOf}</div></td>
       <td class="c-angle">${row.angle}</td>`;
     tb.appendChild(tr);
   });
@@ -547,9 +559,9 @@ document.querySelectorAll(".filter-cat").forEach(c => c.addEventListener("click"
   c.classList.add("active"); activeCat = c.dataset.cat; render();
 }));
 
-const today = new Date().toLocaleDateString("en-US", {year:"numeric", month:"long", day:"numeric"});
-document.getElementById("updated").textContent = "Compiled " + today + " · from public reporting · figures are reported targets, not audited";
-document.getElementById("footdate").textContent = today;
+const checkedOn = "December 24, 2026";
+document.getElementById("updated").textContent = "Data checked " + checkedOn + " · from public reporting · rows marked May 2026 were not rechecked";
+document.getElementById("footdate").textContent = checkedOn;
 
 render();
 renderRisk();
